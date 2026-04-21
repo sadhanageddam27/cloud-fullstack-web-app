@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Full-Stack Web Application | Sadhana Geddam</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1117;--bg2:#161b27;--bg3:#1c2333;--border:rgba(255,255,255,0.07);--b2:rgba(255,255,255,0.12);--accent:#34d399;--blue:#60a5fa;--purple:#c084fc;--amber:#fbbf24;--text:#cbd5e1;--muted:#475569;--head:#f8fafc;--mono:'JetBrains Mono',monospace;--sans:'DM Sans',sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.8;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 50% 40% at 50% 100%,rgba(52,211,153,0.07),transparent);pointer-events:none;z-index:0}
+nav{position:sticky;top:0;z-index:900;height:54px;display:flex;align-items:center;padding:0 2rem;gap:2rem;background:rgba(15,17,23,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.brand{font-size:14px;font-weight:600;color:var(--head);margin-right:auto}
+nav a{color:var(--muted);text-decoration:none;font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;transition:color .2s}
+nav a:hover{color:var(--accent)}
+.hero{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:6rem 2rem 3rem}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:1.25rem;display:flex;align-items:center;gap:10px}
+.kicker::before,.kicker::after{content:'';height:1px;background:rgba(52,211,153,0.3)}
+.kicker::before{width:20px}
+.kicker::after{width:20px}
+h1{font-size:clamp(2rem,4.5vw,3.5rem);font-weight:600;color:var(--head);line-height:1.1;margin-bottom:1.25rem;letter-spacing:-0.02em}
+.hero-desc{color:#64748b;max-width:540px;line-height:1.75;margin-bottom:2.5rem}
+.stat-row{display:flex;gap:0;border:1px solid var(--border);border-radius:6px;overflow:hidden;width:fit-content}
+.s{padding:1rem 1.5rem;border-right:1px solid var(--border);background:var(--bg2);min-width:110px}
+.s:last-child{border-right:none}
+.sv{font-family:var(--mono);font-size:1.3rem;font-weight:700;display:block;line-height:1;margin-bottom:4px}
+.sl{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:0.06em}
+main{max-width:960px;margin:0 auto;padding:3rem 2rem 6rem;position:relative;z-index:1}
+section{margin-bottom:5rem}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.sn{font-family:var(--mono);font-size:9px;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;background:rgba(52,211,153,0.07);border:1px solid rgba(52,211,153,0.2);padding:3px 8px;border-radius:2px}
+h2{font-size:1.3rem;font-weight:600;color:var(--head);letter-spacing:-0.01em}
+h3{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;margin:2rem 0 .75rem}
+p{color:#64748b;margin-bottom:1rem}
+.stack-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:1.5rem}
+.layer{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1.25rem;position:relative;overflow:hidden}
+.layer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.layer.frontend::before{background:linear-gradient(90deg,var(--blue),transparent)}
+.layer.backend::before{background:linear-gradient(90deg,var(--accent),transparent)}
+.layer.db::before{background:linear-gradient(90deg,var(--purple),transparent)}
+.layer.cloud::before{background:linear-gradient(90deg,var(--amber),transparent)}
+.layer-title{font-family:var(--mono);font-size:11px;font-weight:500;margin-bottom:.75rem;display:flex;align-items:center;gap:8px}
+.layer-item{font-size:13px;color:#64748b;padding:3px 0;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;justify-content:space-between;align-items:center}
+.layer-item:last-child{border-bottom:none}
+.li-tech{font-family:var(--mono);font-size:11px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-radius:6px;overflow:hidden;margin-bottom:1.5rem;border:1px solid var(--border)}
+.mc{background:var(--bg2);padding:1.25rem;text-align:center}
+.mv{font-family:var(--mono);font-size:1.6rem;font-weight:700;display:block;margin-bottom:4px}
+.ml{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase}
+.tw{border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:1.5rem}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{padding:.6rem 1rem;text-align:left;font-family:var(--mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--border);background:rgba(52,211,153,0.04);font-weight:400}
+td{padding:.6rem 1rem;border-bottom:1px solid rgba(255,255,255,0.03);font-family:var(--mono);font-size:12px;color:#94a3b8}
+tr:last-child td{border-bottom:none}
+.hi{color:var(--accent)!important}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin-bottom:1rem}
+.card p{margin:0;color:#64748b}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:1rem 0}
+.tag{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;padding:3px 10px;border-radius:2px;border:1px solid}
+.tg{color:var(--accent);border-color:rgba(52,211,153,0.2);background:rgba(52,211,153,0.06)}
+.tb{color:var(--blue);border-color:rgba(96,165,250,0.2);background:rgba(96,165,250,0.06)}
+.tp{color:var(--purple);border-color:rgba(192,132,252,0.2);background:rgba(192,132,252,0.06)}
+.ty{color:var(--amber);border-color:rgba(251,191,36,0.2);background:rgba(251,191,36,0.06)}
+footer{border-top:1px solid var(--border);padding:2rem;text-align:center;font-family:var(--mono);font-size:11px;color:var(--muted);position:relative;z-index:1}
+footer a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.stack-grid,.metrics{grid-template-columns:1fr}.stat-row{flex-wrap:wrap}nav a{display:none}}
+</style>
+</head>
+<body>
+<nav>
+  <span class="brand">Sadhana Geddam</span>
+  <a href="#overview">overview</a>
+  <a href="#stack">stack</a>
+  <a href="#features">features</a>
+</nav>
+<div class="hero">
+  <div class="kicker">React · Node.js · REST APIs · AWS · Docker</div>
+  <h1>Cloud-Based<br>Full-Stack Web App</h1>
+  <p class="hero-desc">Scalable full-stack web application with secure REST APIs, containerized backend deployment on AWS, and optimized React frontend — built for 500+ concurrent users with sub-second response times.</p>
+  <div class="stat-row">
+    <div class="s"><span class="sv" style="color:var(--blue)">500+</span><span class="sl">concurrent users</span></div>
+    <div class="s"><span class="sv" style="color:var(--accent)">35%</span><span class="sl">latency reduction</span></div>
+    <div class="s"><span class="sv" style="color:var(--purple)">25%</span><span class="sl">faster page loads</span></div>
+    <div class="s"><span class="sv" style="color:var(--amber)">12+</span><span class="sl">SQL tables</span></div>
+  </div>
+</div>
+<main>
+<div class="tags">
+  <span class="tag tb">React.js</span><span class="tag tb">Redux</span>
+  <span class="tag tg">Node.js</span><span class="tag tg">Express.js</span>
+  <span class="tag tg">REST APIs</span><span class="tag tp">PostgreSQL</span>
+  <span class="tag tp">MongoDB</span><span class="tag ty">AWS</span>
+  <span class="tag ty">Docker</span><span class="tag tg">JWT Auth</span>
+</div>
+<section id="overview">
+  <div class="sh"><span class="sn">01</span><h2>Overview</h2></div>
+  <p>Full-stack web application built end-to-end — React frontend with optimized state management, Node.js/Express backend with secure REST APIs, containerized with Docker and deployed on AWS. Designed and optimized for real-world production workloads supporting 500+ active users.</p>
+  <div class="metrics">
+    <div class="mc"><span class="mv" style="color:var(--blue)">500+</span><span class="ml">active users supported</span></div>
+    <div class="mc"><span class="mv" style="color:var(--accent)">35%</span><span class="ml">query latency reduced</span></div>
+    <div class="mc"><span class="mv" style="color:var(--purple)">25%</span><span class="ml">page load improvement</span></div>
+  </div>
+</section>
+<section id="stack">
+  <div class="sh"><span class="sn">02</span><h2>Tech Stack</h2></div>
+  <div class="stack-grid">
+    <div class="layer frontend">
+      <div class="layer-title" style="color:var(--blue)">Frontend</div>
+      <div class="layer-item"><span>Framework</span><span class="li-tech" style="color:var(--blue)">React.js</span></div>
+      <div class="layer-item"><span>State Management</span><span class="li-tech">Redux / Context API</span></div>
+      <div class="layer-item"><span>Styling</span><span class="li-tech">Tailwind CSS</span></div>
+      <div class="layer-item"><span>Real-time</span><span class="li-tech">WebSockets</span></div>
+    </div>
+    <div class="layer backend">
+      <div class="layer-title" style="color:var(--accent)">Backend</div>
+      <div class="layer-item"><span>Runtime</span><span class="li-tech" style="color:var(--accent)">Node.js</span></div>
+      <div class="layer-item"><span>Framework</span><span class="li-tech">Express.js</span></div>
+      <div class="layer-item"><span>Auth</span><span class="li-tech">JWT / OAuth 2.0</span></div>
+      <div class="layer-item"><span>APIs</span><span class="li-tech">REST + Microservices</span></div>
+    </div>
+    <div class="layer db">
+      <div class="layer-title" style="color:var(--purple)">Database</div>
+      <div class="layer-item"><span>Primary</span><span class="li-tech" style="color:var(--purple)">PostgreSQL</span></div>
+      <div class="layer-item"><span>NoSQL</span><span class="li-tech">MongoDB</span></div>
+      <div class="layer-item"><span>Schema</span><span class="li-tech">12+ tables optimized</span></div>
+      <div class="layer-item"><span>Optimization</span><span class="li-tech">Indexing + Query tuning</span></div>
+    </div>
+    <div class="layer cloud">
+      <div class="layer-title" style="color:var(--amber)">Cloud & DevOps</div>
+      <div class="layer-item"><span>Cloud</span><span class="li-tech" style="color:var(--amber)">AWS EC2 + S3</span></div>
+      <div class="layer-item"><span>Containers</span><span class="li-tech">Docker</span></div>
+      <div class="layer-item"><span>CI/CD</span><span class="li-tech">GitHub Actions</span></div>
+      <div class="layer-item"><span>Version Control</span><span class="li-tech">Git</span></div>
+    </div>
+  </div>
+</section>
+<section id="features">
+  <div class="sh"><span class="sn">03</span><h2>Key Features and Optimizations</h2></div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Feature</th><th>Implementation</th><th>Impact</th></tr></thead>
+      <tbody>
+        <tr><td>API Design</td><td>RESTful with versioning and auth middleware</td><td class="hi">Clean separation of concerns</td></tr>
+        <tr><td>Database Optimization</td><td>Indexing + query restructuring across 12+ tables</td><td class="hi">35% latency reduction</td></tr>
+        <tr><td>Frontend Performance</td><td>React state management + API call batching</td><td class="hi">25% faster page loads</td></tr>
+        <tr><td>Authentication</td><td>JWT tokens + OAuth 2.0 flow</td><td class="hi">Secure, stateless sessions</td></tr>
+        <tr><td>Cloud Deployment</td><td>Dockerized backend on AWS EC2</td><td class="hi">Scalable, reliable hosting</td></tr>
+        <tr><td>Scalability</td><td>Microservices architecture with load balancing</td><td class="hi">500+ concurrent users</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card"><p>Features delivered independently from spec to deployment — coordinating with stakeholders to iterate based on real usage feedback. Identified and resolved performance bottlenecks in SQL query patterns and React rendering cycles under production workloads.</p></div>
+</section>
+</main>
+<footer>Sadhana Geddam · Cloud Full-Stack Web Application · React · Node.js · AWS · Docker · <a href="https://github.com/sadhanageddam27">github.com/sadhanageddam27</a></footer>
+</body>
+</html>
